@@ -1,0 +1,32 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir:*)",
+      "Bash(touch:*)",
+      "Bash(npm install:*)",
+      "Bash(find:*)",
+      "Bash(mv:*)",
+      "Bash(grep:*)",
+      "Bash(npm run build:*)",
+      "Bash(npx tsc:*)",
+      "Bash(npm run lint)",
+      "mcp__ide__getDiagnostics",
+      "Bash(npm run lint:*)",
+      "Bash(git checkout:*)",
+      "Bash(npm run dev:*)",
+      "Bash(git commit:*)",
+      "Bash(curl:*)",
+      "Bash(npx eslint:*)",
+      "Bash(npm run:*)",
+      "Bash(chmod:*)",
+      "Bash(npx playwright:*)",
+      "Bash(claude doctor)",
+      "Bash(sed:*)",
+      "Bash(for file in constants storage format toast authUtils apiRoutes frontendRoutes routeUtils routeGuards)",
+      "Bash(do)",
+      "Bash(echo:*)",
+      "Bash(done)"
+    ],
+    "deny": []
+  }
+}
