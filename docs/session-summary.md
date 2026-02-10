@@ -27,3 +27,11 @@
 
 ## Catatan
 - File ini dibuat atas permintaan pengguna untuk menyimpan ringkasan lengkap sesi.
+
+## Update Terbaru (2026-02-10)
+1. Menyalakan backend API via Docker (`mysql`, `app`, `nginx`, `node`).
+2. Memperbaiki izin `storage` dan `bootstrap/cache` agar Laravel bisa menulis view cache.
+3. Backend dapat diakses di `http://localhost:8003`.
+4. Inisialisasi git, commit awal, set remote, dan push sukses ke `https://github.com/Gunanto/cbtpaan.git`.
+5. Membersihkan file `__MACOSX` dari repo dan menambahkan `.env`/`*.env` ke `.gitignore`.
+6. Commit pembersihan dibuat; push terbaru gagal karena perlu login ulang GitHub.

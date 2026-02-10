@@ -526,3 +526,57 @@ export default defineConfig({
   plugins: [react()],
 })
 ```
+
+---
+
+# Update Terbaru (2026-02-10)
+
+## Ringkasan Tindakan
+1. Menyalakan backend API via Docker (`mysql`, `app`, `nginx`, `node`).
+2. Menangani error permission di Laravel (`storage` dan `bootstrap/cache`) dengan `chmod 777`.
+3. Backend berhasil diakses di `http://localhost:8003`.
+4. Inisialisasi repo Git, commit awal, set remote, dan push sukses ke GitHub.
+5. Membersihkan file `__MACOSX` dari repo.
+6. Menambahkan `.env` dan `*.env` ke `.gitignore` dan menghapus `.env` yang sempat ter-track.
+7. Membuat commit pembersihan; push ulang butuh login GitHub lagi.
+
+## Detail Langkah & Output Penting
+- Generate key Laravel:
+  - `php artisan key:generate`
+  - Output: `Application key set successfully.`
+
+- Jalankan backend (Docker Compose):
+  - `docker compose up -d mysql`
+  - `docker compose up -d app nginx`
+  - `docker compose up -d node`
+  - `docker compose restart nginx`
+
+- Error awal Nginx:
+  - `host not found in upstream "node"` → diperbaiki setelah container `node` jalan.
+
+- Error 500 Laravel karena permission:
+  - `file_put_contents(.../storage/framework/views/...): Permission denied`
+  - Solusi: `chmod -R 777 storage bootstrap/cache`
+
+- Verifikasi backend:
+  - `curl -i http://localhost:8003/` → `HTTP/1.1 200 OK`
+
+- Git init & push:
+  - `git init`
+  - `git add .`
+  - `git commit -m "Initial commit"`
+  - `git branch -m main`
+  - `git remote add origin https://github.com/Gunanto/cbtpaan.git`
+  - Push pertama sukses (user menjalankan manual di terminal).
+
+- Pembersihan repo:
+  - Tambah `.gitignore`:
+    - `.DS_Store`
+    - `__MACOSX/`
+    - `.env`, `*.env`
+  - Hapus `__MACOSX` dari tracking.
+  - Hapus `.env` frontend yang ter-track.
+  - Commit: `Clean macOS artifacts and ignore env files`.
+
+- Push terakhir:
+  - Gagal karena perlu login ulang GitHub (HTTPS tanpa kredensial tersimpan).
